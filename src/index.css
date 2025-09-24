@@ -1,0 +1,50 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: oklch(0.7 0.3 320); // Electric pink for vibrancy
+  --color-secondary: oklch(0.65 0.2 180); // Vibrant teal
+  --color-accent: oklch(0.6 0.25 280); // Modern purple
+  --color-success: oklch(0.6 0.15 120); // Green for success
+  --color-error: oklch(0.6 0.2 0); // Red for errors
+  --color-warning: oklch(0.7 0.25 30); // Sunset orange for warnings
+  --color-info: oklch(0.5 0.2 240); // Blue for info
+}
+
+:root {
+  --radius: 0.625rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --border: oklch(0.87 0.02 0);
+  --ring: oklch(0.87 0.02 0);
+  --primary: oklch(0.7 0.3 320);
+  --secondary: oklch(0.65 0.2 180);
+  --accent: oklch(0.6 0.25 280);
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --border: oklch(0.2 0.01 0);
+  --ring: oklch(0.2 0.01 0);
+  --primary: oklch(0.6 0.3 320);
+  --secondary: oklch(0.55 0.2 180);
+  --accent: oklch(0.5 0.25 280);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
